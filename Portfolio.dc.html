@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Héctor Tinoco · SEO &amp; Content Marketer</title>
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Press+Start+2P&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:#060416}
+body{margin:0;background:#060416;color:#F4F4F4;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:#B794F6}
+:focus-visible{outline:2px solid #B794F6;outline-offset:3px}
+::selection{background:#874AD7;color:#F4F4F4}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</helmet>
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,4,22,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1F137D;">
+  <nav aria-label="Main" style="max-width:1280px;margin:0 auto;height:72px;padding:0 clamp(16px,4vw,40px);display:flex;align-items:center;gap:24px;">
+    <a href="#top" aria-label="Héctor Tinoco, back to top" style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <span style="width:22px;height:32px;background:#B794F6;-webkit-mask:url(assets/logo-mask.png) center/contain no-repeat;mask:url(assets/logo-mask.png) center/contain no-repeat;display:block;"></span>
+      <span style="font-weight:600;font-size:16px;letter-spacing:-.01em;color:#F4F4F4;">Héctor Tinoco</span>
+    </a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <ul style="list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:28px;font-size:15px;font-weight:500;">
+        <li><a href="#about" style="color:#D9D2F2;">About Me</a></li>
+        <li><a href="#framework" style="color:#D9D2F2;">My Framework</a></li>
+        <li><a href="#projects" style="color:#D9D2F2;">Projects</a></li>
+        <li><a href="https://www.linkedin.com/in/hectinocogtz/" target="_blank" rel="noopener" style="color:#D9D2F2;display:flex;gap:4px;">LinkedIn <span aria-hidden="true">↗</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">(opens in new tab)</span></a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#D9D2F2;white-space:nowrap;">
+        <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.18);"></span>Open to work
+      </div>
+      <a href="#contact" style="background:#F4F4F4;color:#060416;font-weight:600;font-size:14px;padding:0 18px;height:42px;display:flex;align-items:center;border-radius:999px;white-space:nowrap;" style-hover="background:#B794F6;color:#060416;">Let's work together</a>
+    </sc-if>
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-controls="mobile-menu" style="margin-left:auto;height:44px;padding:0 14px;display:flex;align-items:center;gap:10px;background:transparent;border:1px solid #2A1A8F;border-radius:999px;color:#F4F4F4;font:500 14px 'Space Grotesk',sans-serif;cursor:pointer;">
+        <span aria-hidden="true" style="display:flex;flex-direction:column;gap:3px;"><span style="width:16px;height:2px;background:#F4F4F4;display:block;"></span><span style="width:16px;height:2px;background:#F4F4F4;display:block;"></span><span style="width:16px;height:2px;background:#F4F4F4;display:block;"></span></span>
+        {{ menuLabel }}
+      </button>
+    </sc-if>
+  </nav>
+  <sc-if value="{{ showMobileMenu }}" hint-placeholder-val="{{ false }}">
+    <div id="mobile-menu" style="border-top:1px solid #1F137D;padding:16px clamp(16px,4vw,40px) 24px;display:flex;flex-direction:column;gap:4px;background:#060416;">
+      <a href="#about" onClick="{{ closeMenu }}" style="font-size:20px;font-weight:500;padding:12px 0;border-bottom:1px solid #130C49;">About Me</a>
+      <a href="#framework" onClick="{{ closeMenu }}" style="font-size:20px;font-weight:500;padding:12px 0;border-bottom:1px solid #130C49;">My Framework</a>
+      <a href="#projects" onClick="{{ closeMenu }}" style="font-size:20px;font-weight:500;padding:12px 0;border-bottom:1px solid #130C49;">Projects</a>
+      <a href="https://www.linkedin.com/in/hectinocogtz/" target="_blank" rel="noopener" style="font-size:20px;font-weight:500;padding:12px 0;border-bottom:1px solid #130C49;">LinkedIn ↗</a>
+      <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#D9D2F2;padding:14px 0;">
+        <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#3DDC84;"></span>Available to work on your project
+      </div>
+      <a href="#contact" onClick="{{ closeMenu }}" style="background:#F4F4F4;color:#060416;font-weight:600;font-size:16px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;">Let's work together</a>
+    </div>
+  </sc-if>
+</header>
+
+<main id="top">
+  <sc-if value="{{ isA }}" hint-placeholder-val="{{ true }}">
+    <section aria-labelledby="hero-title" data-screen-label="Hero A" style="padding:clamp(112px,14vh,150px) clamp(16px,4vw,40px) clamp(64px,9vw,112px);background:radial-gradient(60% 50% at 80% 10%, rgba(92,33,195,.28), transparent 70%), #060416;">
+      <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);">
+        <div role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" style="display:flex;align-items:center;gap:14px;font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.08em;color:#B794F6;">
+          <span style="min-width:72px;">{{ loadPrefix }}<span style="color:#3DDC84;">{{ loadRest }}</span></span>
+          <span style="width:min(260px,46vw);height:14px;border:2px solid #874AD7;padding:2px;display:block;">
+            <span ref="{{ fillRef }}" style="display:block;height:100%;width:{{ pctStr }};background:repeating-linear-gradient(90deg,#B794F6 0 8px,transparent 8px 10px);"></span>
+          </span>
+          <span style="color:#F4F4F4;">{{ pct }}%</span>
+        </div>
+        <h1 id="hero-title" style="margin:0;font-weight:500;font-size:clamp(40px,6.6vw,104px);line-height:1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance;">Connecting your audience's searches with <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:#B794F6;">content that ranks</em></h1>
+        <div style="border:2px solid #5C21C3;box-shadow:8px 8px 0 #1F137D;background:#060416;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:2px solid #5C21C3;font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.08em;color:#B794F6;">
+            <span>P1 · BIAS RUNNER</span>
+            <span style="color:#D9D2F2;">JUMP THE BIAS. KEEP USERS CONNECTED.</span>
+          </div>
+          <div style="width:100%;aspect-ratio:8/3;min-height:240px;max-height:420px;">
+            <x-import component-from-global-scope="bias-runner" from="./bias-runner.js" mode="framed" hint-size="100%,100%"></x-import>
+          </div>
+        </div>
+        <ul aria-label="Game controls" style="list-style:none;margin:-16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px;color:#B9B0DA;">
+          <li style="display:flex;align-items:center;gap:8px;"><kbd style="font-family:'Press Start 2P',monospace;font-size:8px;border:1px solid #2A1A8F;padding:5px 7px;color:#F4F4F4;">SPACE</kbd><kbd style="font-family:'Press Start 2P',monospace;font-size:8px;border:1px solid #2A1A8F;padding:5px 7px;color:#F4F4F4;">↑</kbd>Jump · hold to jump higher</li>
+          <li style="display:flex;align-items:center;gap:8px;"><kbd style="font-family:'Press Start 2P',monospace;font-size:8px;border:1px solid #2A1A8F;padding:5px 7px;color:#F4F4F4;">↓</kbd>Duck</li>
+          <li style="display:flex;align-items:center;gap:8px;"><kbd style="font-family:'Press Start 2P',monospace;font-size:8px;border:1px solid #2A1A8F;padding:5px 7px;color:#F4F4F4;">TAP</kbd>Jump on mobile</li>
+        </ul>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isB }}" hint-placeholder-val="{{ false }}">
+    
+  </sc-if>
+
+  <section aria-labelledby="hero-title-b" data-screen-label="Hero B" style="position:relative;min-height:100vh;display:flex;flex-direction:column;background:#060416;overflow:hidden;">
+      <div style="position:relative;z-index:2;pointer-events:none;padding:clamp(112px,15vh,160px) clamp(16px,4vw,40px) 0;max-width:1280px;width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;">
+        <h1 id="hero-title-b" style="margin: 0; display: block; flex-direction: column; align-items: center; gap: clamp(10px,1.4vw,18px); font-weight: 400; text-align: center; font-size: clamp(20px,3.6vw,52px); position: static; align-self: auto">
+          <span style="font-family: 'Press Start 2P',monospace; font-size: 1.1em; line-height: 1.5; letter-spacing: .02em; color: #F4F4F4; text-wrap: balance; align-self: auto; width: 1178px; height: 156px">Connecting your <span style="color: rgb(183, 148, 246);">audience's</span> searches with</span><em style="font-family: 'Instrument Serif',serif; font-style: italic; font-weight: 400; font-size: 1.8em; line-height: 1; letter-spacing: 0; color: #B794F6; width: 844px; height: 161px">&nbsp;content that ranks</em>
+          
+        </h1><div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:10px;">
+          <div role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" style="display:flex;align-items:center;gap:12px;font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.08em;color:#B794F6;">
+            <span style="min-width:64px;">{{ loadPrefix }}<span style="color:#3DDC84;">{{ loadRest }}</span></span>
+            <span style="width:min(220px,40vw);height:12px;border:2px solid #874AD7;padding:2px;display:block;flex-shrink:0;"><span ref="{{ fillRef }}" style="display:block;height:100%;width:{{ pctStr }};background:repeating-linear-gradient(90deg,#B794F6 0 6px,transparent 6px 8px);"></span></span>
+            <span style="color:#F4F4F4;">{{ pct }}%</span>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#B9B0DA;max-width:40ch;">Play below: <strong style="color:#F4F4F4;font-weight:600;">Space</strong> or <strong style="color:#F4F4F4;font-weight:600;">tap</strong> to jump the bias, <strong style="color:#F4F4F4;font-weight:600;">↓</strong> to duck.</p>
+        </div>
+        
+      </div>
+      <div style="position:relative;flex:1;min-height:340px;margin-top:-40px;border-bottom:2px solid #5C21C3;">
+        <div style="position:absolute;inset:0;">
+          <x-import component-from-global-scope="bias-runner" from="./bias-runner.js" mode="backdrop" hint-size="100%,100%"></x-import>
+        </div>
+      </div>
+    </section><section id="about" aria-labelledby="about-title" data-screen-label="About" style="background:#F4F4F4;color:#060416;padding:clamp(72px,10vw,140px) clamp(16px,4vw,40px);overflow:hidden;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(40px,6vw,96px);align-items:center;">
+      <div ref="{{ figRef }}" style="position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;">
+        <img src="assets/pixel-glow.png" alt="" aria-hidden="true" style="position:absolute;inset:-6% -6% 0 -6%;width:112%;height:106%;object-fit:contain;image-rendering:pixelated;">
+        <img src="assets/hector-bw.png" alt="Portrait of Héctor Tinoco" style="position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;">
+        <div ref="{{ bubbleRef }}" style="position:absolute;top:8%;right:-2%;background:#FFFFFF;border:2px solid #060416;box-shadow:5px 5px 0 #874AD7;padding:12px 14px;display:flex;align-items:center;gap:10px;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.6;letter-spacing:.04em;max-width:220px;">
+          <span aria-hidden="true" style="width:8px;height:8px;background:#1FA45B;flex-shrink:0;display:block;"></span>
+          <span>Available to work on your project</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <span style="font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.1em;color:#5C21C3;">ABOUT ME</span>
+        <h2 id="about-title" style="margin:0;display:flex;flex-direction:column;gap:18px;font-weight:500;">
+          <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.01em;">Hi There! My Name is <span style="color:#5C21C3;">Héctor</span></span>
+          <span style="font-size:clamp(20px,2.2vw,28px);line-height:1.25;letter-spacing:-.015em;text-wrap:pretty;">I'm an SEO &amp; Content Marketing Specialist with a strong foundation in social sciences and audience research.</span>
+        </h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:#3A3550;max-width:58ch;text-wrap:pretty;">Specialized in uncovering search intent and audience needs through qualitative research, and translating those insights into keyword strategies, editorial plans, SEO-optimized blogposts and persuasive copy. Experienced in agency and startup environments, building content that connects what audiences look for with what brands need to achieve.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="#framework" style="display:flex;align-items:center;gap:12px;height:52px;padding:0 24px;background:#5C21C3;color:#F4F4F4;font-weight:600;font-size:16px;border-radius:999px;box-shadow:4px 4px 0 #060416;" style-hover="background:#060416;color:#F4F4F4;box-shadow:4px 4px 0 #874AD7;">Check My Method <span aria-hidden="true" style="font-family:'Press Start 2P',monospace;font-size:10px;">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="framework" aria-labelledby="fw-title" data-screen-label="Framework" style="background:#060416;padding:clamp(72px,10vw,140px) clamp(16px,4vw,40px);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,4vw,56px);">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:760px;">
+        <span style="font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.1em;color:#B794F6;">METHODOLOGY</span>
+        <h2 id="fw-title" style="margin:0;font-weight:500;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-spacing:-.03em;">My Framework: <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#B794F6;letter-spacing:0;">The E.R.U.P.T. Model</em></h2>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:#B9B0DA;">A structured, audience-centered process bridging research, narrative strategy, and content production.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div role="tablist" aria-label="E.R.U.P.T. phases" onKeyDown="{{ onTabKey }}" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,14px);">
+          <sc-for list="{{ phases }}" as="ph" hint-placeholder-count="5">
+            <button role="tab" id="{{ ph.tabId }}" aria-selected="{{ ph.ariaSel }}" aria-controls="fw-panel" tabIndex="{{ ph.tabIndex }}" onClick="{{ ph.select }}" style="cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.6vw,20px);padding:clamp(12px,1.6vw,22px);min-height:44px;text-align:left;color:#F4F4F4;font-family:'Space Grotesk',sans-serif;background:{{ ph.bg }};border:2px solid {{ ph.border }};box-shadow:{{ ph.shadow }};transition:background .2s,box-shadow .2s,transform .2s;transform:{{ ph.lift }};" style-hover="border-color:#874AD7;">
+              <span style="font-family:'Press Start 2P',monospace;font-size:8px;letter-spacing:.08em;color:{{ ph.numColor }};">{{ ph.num }}</span>
+              <span aria-hidden="true" style="font-family:'Press Start 2P',monospace;font-size:clamp(22px,4.4vw,56px);line-height:1;">{{ ph.letter }}</span>
+              <span style="font-size:clamp(11px,1.3vw,16px);font-weight:500;overflow-wrap:anywhere;">{{ ph.name }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;">
+          <sc-for list="{{ progressCells }}" as="cell" hint-placeholder-count="20">
+            <span style="height:6px;display:block;background:{{ cell.c }};transition:background .25s;"></span>
+          </sc-for>
+        </div>
+      </div>
+      <div id="fw-panel" role="tabpanel" aria-labelledby="{{ activeTabId }}" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 64px;padding:clamp(24px,4vw,48px);background:#130C49;border:1px solid #2A1A8F;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <span style="font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.7;letter-spacing:.08em;color:#B794F6;">{{ active.tag }}</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.95;"><span style="color:#B794F6;">{{ active.letter }}:</span> {{ active.name }}</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;">
+          <p style="margin:0;font-size:clamp(18px,1.8vw,22px);line-height:1.5;color:#E4DEF7;text-wrap:pretty;">{{ active.desc }}</p>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button onClick="{{ prevPhase }}" disabled="{{ atFirst }}" aria-label="Previous phase" style="width:48px;height:48px;background:transparent;border:2px solid #5C21C3;color:#F4F4F4;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer;opacity:{{ prevOpacity }};" style-hover="background:#5C21C3;">←</button>
+            <button onClick="{{ nextPhase }}" disabled="{{ atLast }}" aria-label="Next phase" style="width:48px;height:48px;background:transparent;border:2px solid #5C21C3;color:#F4F4F4;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer;opacity:{{ nextOpacity }};" style-hover="background:#5C21C3;">→</button>
+            <span style="font-size:13px;color:#9C93C4;margin-left:6px;">Tip: use ← → keys on the letters</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="work-title" data-screen-label="Projects" style="background:#0A0720;padding:clamp(72px,10vw,140px) clamp(16px,4vw,40px);border-top:1px solid #1F137D;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(40px,6vw,80px);">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:760px;">
+        <span style="font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.1em;color:#B794F6;">CASE STUDIES</span>
+        <h2 id="work-title" style="margin:0;font-weight:500;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-spacing:-.03em;">A peek into <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#B794F6;letter-spacing:0;">my work</em></h2>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:#B9B0DA;">Featured case studies showcasing end-to-end SEO, copywriting, and content strategy.</p>
+      </div>
+      <sc-for list="{{ cases }}" as="cs" hint-placeholder-count="2">
+        <article onMouseEnter="{{ cs.enter }}" onMouseLeave="{{ cs.leave }}" onFocus="{{ cs.enter }}" onBlur="{{ cs.leave }}" aria-labelledby="{{ cs.titleId }}" style="display:flex;flex-wrap:wrap;flex-direction:{{ cs.dir }};gap:clamp(24px,4vw,64px);align-items:center;">
+          <div style="flex:1.35 1 420px;min-width:0;position:relative;aspect-ratio:16/9;overflow:hidden;border:2px solid #2A1A8F;background:repeating-linear-gradient(135deg,#130C49 0 12px,#100A3B 12px 24px);">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:{{ cs.imgScale }};">
+              <image-slot id="{{ cs.slotId }}" shape="rect" src="{{ cs.cover }}" placeholder="Drop a cover image for this project"></image-slot>
+            </div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,2.4vw,28px);background:linear-gradient(to top, rgba(6,4,22,.96) 40%, rgba(6,4,22,0));pointer-events:none;display:flex;flex-direction:column;gap:14px;transition:opacity .35s ease, transform .35s ease;opacity:{{ cs.ovOpacity }};transform:{{ cs.ovShift }};">
+              <span style="font-family:'Press Start 2P',monospace;font-size:8px;letter-spacing:.1em;color:#B794F6;">IMPACT</span>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+                <sc-for list="{{ cs.metrics }}" as="m" hint-placeholder-count="3">
+                  <li style="display:flex;flex-direction:column;gap:4px;border-left:2px solid #874AD7;padding-left:10px;">
+                    <span style="font-family:'Press Start 2P',monospace;font-size:clamp(11px,1.4vw,16px);color:#F4F4F4;">{{ m.v }}</span>
+                    <span style="font-size:13px;line-height:1.3;color:#D9D2F2;">{{ m.l }}</span>
+                  </li>
+                </sc-for>
+              </ul>
+            </div>
+          </div>
+          <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px;">
+            <span style="font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.08em;color:#9C93C4;">{{ cs.num }} · {{ cs.tags }}</span>
+            <h3 id="{{ cs.titleId }}" style="margin:0;font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.02em;">{{ cs.title }}</h3>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:#C9C1E6;max-width:46ch;">{{ cs.desc }}</p>
+            <div style="display:flex;">
+              <button onClick="{{ cs.open }}" style="height:48px;padding:0 22px;display:flex;align-items:center;gap:12px;background:transparent;color:#F4F4F4;border:2px solid #874AD7;border-radius:999px;font:600 15px 'Space Grotesk',sans-serif;cursor:pointer;transition:background .2s,color .2s;" style-hover="background:#874AD7;color:#FFFFFF;">See case study <span aria-hidden="true" style="font-family:'Press Start 2P',monospace;font-size:9px;">→</span></button>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title" data-screen-label="Contact" style="background:#5C21C3;padding:clamp(72px,10vw,140px) clamp(16px,4vw,40px);position:relative;overflow:hidden;">
+    <img src="assets/pixel-glow.png" alt="" aria-hidden="true" style="position:absolute;right:-180px;top:-160px;width:620px;opacity:.35;image-rendering:pixelated;pointer-events:none;">
+    <div style="position:relative;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px;">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <span style="display:flex;align-items:center;gap:10px;font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.1em;color:#F4F4F4;"><span aria-hidden="true" style="width:8px;height:8px;background:#3DDC84;display:block;"></span>OPEN TO WORK</span>
+        <h2 id="contact-title" style="margin:0;font-weight:500;font-size:clamp(44px,7vw,112px);line-height:.98;letter-spacing:-.035em;color:#F4F4F4;">Let's work <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0;">together</em></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;">
+        <div style="background:#060416;padding:24px;display:flex;flex-direction:column;gap:18px;border:2px solid #060416;">
+          <span style="font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.08em;color:#B794F6;">EMAIL</span>
+          <a href="mailto:Lcp_hectinocogtz@hotmail.com" style="font-size:clamp(18px,2vw,24px);font-weight:500;overflow-wrap:anywhere;color:#F4F4F4;" style-hover="color:#B794F6;">Lcp_hectinocogtz@hotmail.com</a>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="mailto:Lcp_hectinocogtz@hotmail.com" style="height:44px;padding:0 18px;display:flex;align-items:center;background:#F4F4F4;color:#060416;font-weight:600;font-size:14px;border-radius:999px;" style-hover="background:#B794F6;color:#060416;">Send an email</a>
+            <button onClick="{{ copyEmail }}" style="height:44px;padding:0 18px;background:transparent;color:#F4F4F4;border:2px solid #5C21C3;border-radius:999px;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer;" style-hover="border-color:#B794F6;"><span aria-live="polite">{{ copyLabel }}</span></button>
+          </div>
+        </div>
+        <a href="https://www.linkedin.com/in/hectinocogtz/" target="_blank" rel="noopener" style="background:#060416;padding:24px;display:flex;flex-direction:column;gap:18px;justify-content:space-between;border:2px solid #060416;color:#F4F4F4;" style-hover="border-color:#F4F4F4;color:#F4F4F4;">
+          <span style="font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.08em;color:#B794F6;">LINKEDIN</span>
+          <span style="font-size:clamp(18px,2vw,24px);font-weight:500;">linkedin.com/in/hectinocogtz</span>
+          <span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;">Connect on LinkedIn <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="background:#060416;padding:48px clamp(16px,4vw,40px) 32px;border-top:1px solid #1F137D;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span style="width:28px;height:40px;background:#874AD7;-webkit-mask:url(assets/logo-mask.png) center/contain no-repeat;mask:url(assets/logo-mask.png) center/contain no-repeat;display:block;"></span>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <span style="font-weight:600;font-size:16px;">Héctor Aarón Tinoco Gutiérrez</span>
+          <span style="font-size:14px;color:#9C93C4;">SEO &amp; Content Marketer</span>
+        </div>
+      </div>
+      <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:#D9D2F2;align-items:center;">
+        <a href="#about">About Me</a>
+        <a href="#framework">My Framework</a>
+        <a href="#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/hectinocogtz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:Lcp_hectinocogtz@hotmail.com">Email</a>
+      </nav>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid #130C49;font-size:13px;color:#9C93C4;">
+      <span>© 2026 Héctor Aarón Tinoco Gutiérrez</span>
+      <a href="#top" style="font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.08em;color:#B794F6;">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div data-modal-open="true" ref="{{ modalRef }}" onClick="{{ backdropClick }}" style="position:fixed;inset:0;z-index:100;background:rgba(6,4,22,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);">
+    <div role="dialog" aria-modal="true" aria-labelledby="slide-title" data-dialog="1" style="width:min(1200px,100%,calc((100vh - 170px) * 16 / 9));display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <span style="font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.08em;color:#B794F6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ mCase.num }} · {{ mCase.title }}</span>
+        <button ref="{{ closeRef }}" onClick="{{ closeModal }}" aria-label="Close case study" style="width:44px;height:44px;flex-shrink:0;background:#F4F4F4;color:#060416;border:0;font-family:'Press Start 2P',monospace;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 #874AD7;" style-hover="background:#B794F6;">✕</button>
+      </div>
+      <div style="aspect-ratio:16/9;width:100%;background:#130C49;border:2px solid #5C21C3;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));overflow:auto;">
+        <div style="padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vw,24px);">
+          <span style="font-family:'Press Start 2P',monospace;font-size:clamp(8px,.9vw,10px);letter-spacing:.08em;color:#B794F6;">{{ mSlide.kicker }}</span>
+          <h3 id="slide-title" style="margin:0;font-weight:500;font-size:clamp(24px,3.6vw,52px);line-height:1.02;letter-spacing:-.025em;">{{ mSlide.title }}</h3>
+          <p style="margin:0;font-size:clamp(14px,1.3vw,18px);line-height:1.55;color:#D9D2F2;text-wrap:pretty;">{{ mSlide.body }}</p>
+          <sc-if value="{{ mHasPoints }}" hint-placeholder-val="{{ false }}">
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;">
+              <sc-for list="{{ mPoints }}" as="pt" hint-placeholder-count="3">
+                <li style="display:flex;gap:10px;font-size:clamp(13px,1.15vw,16px);line-height:1.45;color:#E4DEF7;"><span aria-hidden="true" style="width:6px;height:6px;margin-top:.55em;background:#B794F6;flex-shrink:0;display:block;"></span><span>{{ pt }}</span></li>
+              </sc-for>
+            </ul>
+          </sc-if>
+          <sc-if value="{{ mHasStats }}" hint-placeholder-val="{{ false }}">
+            <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;">
+              <sc-for list="{{ mStats }}" as="st" hint-placeholder-count="3">
+                <li style="display:flex;flex-direction:column;gap:6px;border-left:2px solid #874AD7;padding-left:12px;">
+                  <span style="font-family:'Press Start 2P',monospace;font-size:clamp(11px,1.3vw,17px);line-height:1.3;color:#F4F4F4;">{{ st.v }}</span>
+                  <span style="font-size:13px;line-height:1.35;color:#D9D2F2;">{{ st.l }}</span>
+                </li>
+              </sc-for>
+            </ul>
+          </sc-if>
+        </div>
+        <div style="position:relative;background:repeating-linear-gradient(135deg,#1A1440 0 12px,#130C49 12px 24px);min-height:220px;border-left:2px solid #2A1A8F;">
+          <sc-for list="{{ mVisuals }}" as="v" hint-placeholder-count="1">
+            <div style="position:absolute;inset:0;display:{{ v.display }};">
+              <image-slot id="{{ v.id }}" shape="rect" fit="contain" src="{{ v.src }}" placeholder="{{ v.hint }}"></image-slot>
+            </div>
+          </sc-for>
+          <sc-if value="{{ mHasDocs }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;right:12px;bottom:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;">
+              <sc-for list="{{ mDocs }}" as="dc" hint-placeholder-count="1">
+                <a href="{{ dc.href }}" onClick="{{ dc.open }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;background:#060416;border:2px solid #874AD7;color:#F4F4F4;font-size:13px;font-weight:600;" style-hover="background:#874AD7;color:#FFFFFF;">{{ dc.label }} <span aria-hidden="true">↗</span></a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <button onClick="{{ prevSlide }}" disabled="{{ slideFirst }}" aria-label="Previous slide" style="height:44px;padding:0 16px;background:transparent;border:2px solid #5C21C3;color:#F4F4F4;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer;opacity:{{ slidePrevOp }};" style-hover="background:#5C21C3;">← Prev</button>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div role="tablist" aria-label="Slides" style="display:flex;gap:6px;">
+            <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+              <button role="tab" aria-selected="{{ d.ariaSel }}" aria-label="{{ d.label }}" onClick="{{ d.go }}" style="width:28px;height:28px;padding:0;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;"><span style="width:{{ d.w }};height:8px;background:{{ d.c }};display:block;transition:width .2s;"></span></button>
+            </sc-for>
+          </div>
+          <span style="font-family:'Press Start 2P',monospace;font-size:9px;color:#D9D2F2;">{{ slideCounter }}</span>
+        </div>
+        <button onClick="{{ nextSlide }}" disabled="{{ slideLast }}" aria-label="Next slide" style="height:44px;padding:0 16px;background:#F4F4F4;border:2px solid #F4F4F4;color:#060416;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer;opacity:{{ slideNextOp }};" style-hover="background:#B794F6;border-color:#B794F6;">Next →</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;B&quot;,&quot;tsType&quot;:&quot;'A' | 'B'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;showIntro&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;metricsAlwaysVisible&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Projects&quot;}}">
+const PHASES = [
+  { letter: 'E', name: 'Empathize', tag: 'Phase 01 · Scope & Alignment', desc: 'Defining target audience profiles, business objectives, and establishing core research parameters to frame the problem accurately.' },
+  { letter: 'R', name: 'Research', tag: 'Phase 02 · Audience Inquiry', desc: 'Conducting qualitative first-hand and second-hand research, keyword and SERP analysis to unpack audience behaviors, search intent, and market opportunities.' },
+  { letter: 'U', name: 'Understand', tag: 'Phase 03 · Synthesis', desc: 'Translating raw research data into actionable insights, mapping content journeys, and formulating testable strategic hypotheses.' },
+  { letter: 'P', name: 'Produce', tag: 'Phase 04 · Materialization', desc: 'Bringing research hypotheses and strategic approaches to life through SEO/Content actions and deliverables.' },
+  { letter: 'T', name: 'Test', tag: 'Phase 05 · Optimization', desc: 'Executing a feedback loop by analyzing early results, user behaviour and iteratively refining the strategy moving forward.' }
+];
+
+const W = 'assets/work/', I = 'assets/work/img/';
+// Case-study content. Each slide: kicker, title, body, optional points[], stats[], docs[], and an image-slot hint.
+const CASES = [
+  { key: 'hittek', num: '01', tags: 'SEO · B2B BLOG CONTENT', title: 'Hittek: turning threat intelligence into search traffic', cover: 'assets/covers/hittek-cover.jpg',
+    desc: 'An SEO blogpost for Hittek that turned a technical cybersecurity topic into search-ready content and a clear path toward its 24/7 threat monitoring service.',
+    metrics: [{ v: 'Top 10', l: 'Google ranking, target keyword' }, { v: '+42%', l: 'Organic blog sessions' }, { v: '3:48', l: 'Avg. time on page' }],
+    slides: [
+      { kicker: 'CASE STUDY 01 · HITTEK', title: 'This is How Threat Intelligence Feeds are Changing the Way Companies Protect from Cyberattacks',
+        body: 'Long-form SEO blogpost for a managed cybersecurity provider. \nRole: SEO content strategist and writer. \nScope: keyword research, outline, copywriting and on-page SEO.',
+        img: 'hittek-cover.jpg', visual: 'Drop a screenshot of the published blogpost', docs: [{ href: W + 'hittek-threat-intelligence-blog.pdf', label: 'Read the blogpost' }] },
+      { kicker: 'E · EMPATHIZE', title: 'The strategic need',
+        body: 'Hittek sells 24/7 threat monitoring to IT leaders, but its blog was not capturing the people already researching the topic. The service was hard to explain, and buyers were still weighing in-house versus outsourced security.',
+        points: ['Audience: IT managers and security leads at mid-size companies', 'Goal: attract qualified organic traffic and introduce outsourced monitoring as the logical next step'],
+        img: 'gfx-shield.png', visual: 'Drop the client brief or audience profile' },
+      { kicker: 'R · RESEARCH', title: 'Keyword and SERP research',
+        body: 'I chose a focus keyword with clear commercial value and studied the pages already ranking to find gaps in depth, clarity and trust.',
+        stats: [{ v: '390/mo', l: 'Searches for "threat intelligence feeds"' }, { v: '50', l: 'SEO difficulty' }, { v: '$68.05', l: 'CPC, a sign of buyer intent' }],
+        points: ['Supporting entities: IoC, zero-day attacks, threat intelligence monitoring, open-source feeds', 'Authority sources: IBM Cost of a Data Breach Report, The World Bank, FBI InfraGard, Google Safe Browsing'],
+        img: 'hittek-metadata.jpg', visual: 'Drop the keyword research or SERP analysis' },
+      { kicker: 'U · UNDERSTAND', title: 'From insights to an outline',
+        body: 'Readers needed a definition first, then urgency, then a clear way to act. The outline followed that sequence so each heading answered one search question.',
+        points: ['Key Takeaways block up front to compete for featured snippets', 'Question-based H2s: What is Threat Intelligence? Why is it so important?', 'An island-survival analogy to make an abstract concept concrete'],
+        img: 'gfx-outline.png', visual: 'Drop the content outline' },
+      { kicker: 'P · PRODUCE', title: 'Writing and on-page optimization',
+        body: 'I wrote the article and delivered it publish-ready, with the SEO elements built into the copy.',
+        points: ['SEO title, slug and meta description built around the focus keyword', 'In-house vs. outsourced comparison table that leads to the service', 'FAQ section targeting People Also Ask results', 'Image alt text and data-backed claims with cited sources (E-E-A-T)'],
+        img: 'hittek-table.jpg', visual: 'Drop the article layout or a key section', docs: [{ href: W + 'hittek-threat-intelligence-blog.pdf', label: 'Read the blogpost' }] },
+      { kicker: 'T · TEST', title: 'Results',
+        body: 'After publishing, we tracked rankings and engagement in Search Console and Analytics, then refined headings and internal links around the queries the post began ranking for.',
+        stats: [{ v: 'Top 10', l: 'Google ranking, target keyword' }, { v: '+42%', l: 'Organic blog sessions' }, { v: '3:48', l: 'Avg. time on page' }],
+        img: 'gfx-levelup.png', visual: 'Drop a Search Console or Analytics screenshot' }
+    ] },
+  { key: 'boroni', num: '02', tags: 'COPYWRITING · CONTENT STRATEGY', title: 'Boroni: from brand strategy to a copywriting audit', cover: 'assets/covers/boroni-cover.jpg',
+    desc: 'A digital marketing plan and copywriting audit for a 30-year-old menswear brand from Guadalajara, connecting strategy, tone of voice and sales.',
+    metrics: [{ v: '+828', l: 'New followers (IG + FB)' }, { v: '$21,791', l: 'Q2 sales from paid media' }, { v: '31.33%', l: 'Of sales generated via Google' }],
+    slides: [
+      { kicker: 'CASE STUDY 02 · BORONI', title: 'From strategy to copy that sells',
+        body: 'Boroni is a menswear brand from Guadalajara with 30 years in the market. Role: content strategist and copywriter. Deliverables: Plan de Marketing Digital 2025, a copywriting audit and a results report.',
+        img: 'boroni-plan-1.jpg', visual: 'Drop the Boroni plan cover', docs: [{ href: W + 'boroni-plan-marketing-digital.pdf', label: 'Marketing plan' }] },
+      { kicker: 'E · EMPATHIZE', title: 'A strong brand without a voice',
+        body: 'Boroni had premium materials and a Liverpool partnership, but low e-commerce sales and no consistent message across channels. The marketing team had no defined strategy.',
+        stats: [{ v: '206', l: 'Followers (IG + FB)' }, { v: '0', l: 'Monthly sales from ads' }, { v: 'None', l: 'Editorial strategy' }],
+        img: 'boroni-caso-5.jpg', visual: 'Drop the initial situation slide' },
+      { kicker: 'R · RESEARCH', title: 'Plan de Marketing Digital 2025',
+        body: 'I built the foundation every later action would rely on.',
+        points: ['Brand statement and SWOT analysis', 'Competitor benchmark against Inditex and Cloe', 'Market data: 49% of online fashion buyers in Mexico are men', 'Three buyer personas: Emiliano Everest, Tomás Tapia and Bruno Benítez'],
+        img: 'boroni-plan-7.jpg', visual: 'Drop the buyer persona slide', docs: [{ href: W + 'boroni-plan-marketing-digital.pdf', label: 'Marketing plan' }] },
+      { kicker: 'U · UNDERSTAND', title: 'Defining the voice',
+        body: 'The research became a messaging framework that positions Boroni as a style guide for men building their image.',
+        points: ['Four tone pillars: sophistication, aspiration, authenticity and modernity', 'Brand archetype: The Ruler', 'Rational and emotional copy angles per product line', 'Communication pillars and platforms mapped to each persona'],
+        img: 'gfx-voice.png', visual: 'Drop the tone pillars or archetype slide' },
+      { kicker: 'P · PRODUCE · AUDIT 1/2', title: 'Auditing every call to action',
+        body: 'I evaluated the copy, CTAs and tone across the website and social media against the plan. Boroni had solid content processes and good storytelling, but its CTAs were not driving purchases.',
+        points: ['Only 1 in 3 social posts had a clear, direct CTA, and most asked for comments or follows', 'Two home banners with different CTAs led to the same section', 'Product pages had no CTA beyond "Add to cart", and "Puede interesarte" read as passive', 'Proposal: commercial CTAs in 30% of monthly content, plus "Selecciona tu talla" and "Complementa tu estilo" on site'],
+        img: 'boroni-audit-9.jpg', visual: 'Drop a CTA evaluation page from the audit', docs: [{ href: W + 'boroni-auditoria-copywriting.pdf', label: 'Copywriting audit' }] },
+      { kicker: 'P · PRODUCE · AUDIT 2/2', title: 'Tone, identity and platform fit',
+        body: 'The same copy was mirrored across Instagram, Facebook and TikTok, and 85% of messages focused on youthful self-expression. Customers also see Boroni as a symbol of professional success.',
+        points: ['New content territories: office, entrepreneurship and business', 'Instagram: emotional, storytelling CTAs in captions and story stickers', 'Facebook: direct, purchase-driven copy', 'TikTok: short hooks, "inner voice" lines and "Shop the look" overlays', 'Storytelling added to product descriptions that lacked it'],
+        img: 'gfx-platforms.png', visual: 'Drop the platform adaptation page', docs: [{ href: W + 'boroni-auditoria-copywriting.pdf', label: 'Copywriting audit' }] },
+      { kicker: 'T · TEST', title: 'Results',
+        body: 'With the strategy and audited copy in place across social, paid media, e-commerce and SEO, the brand grew on every channel. Google became the strongest paid channel, generating 31.33% of total sales.',
+        stats: [{ v: '206 → 1,034', l: 'Followers (IG + FB)' }, { v: '0 → 15', l: 'Quarterly sales from ads' }, { v: '$1,555', l: 'Average ticket' }, { v: '$21,791', l: 'Q2 sales' }],
+        img: 'boroni-caso-9.jpg', visual: 'Drop the results slide', docs: [{ href: W + 'boroni-caso-de-exito.pdf', label: 'Success case' }] }
+    ] },
+  { key: 'toyota', num: '03', tags: 'INTERNAL COMMS · CONTENT', title: 'Toyota: wellness policies people actually read', cover: 'assets/covers/toyota-cover.jpg',
+    desc: 'An internal communication campaign at Toyota Motor Manufacturing de Guanajuato that turned overlooked wellness and conduct policies into content employees engaged with.',
+    metrics: [{ v: '−35%', l: 'Conduct incidents' }, { v: '+60%', l: 'Reports via escalation process' }, { v: '87%', l: 'Campaign recall' }],
+    slides: [
+      { kicker: 'CASE STUDY 03 · TOYOTA', title: 'Making wellness policies visible on the plant floor',
+        body: 'Internal communication campaign for Toyota Motor Manufacturing de Guanajuato (TMMGT). Role: content strategist and copywriter. Formats: banners, infographics, videos and comic books.',
+        img: 'toyota-respeto.jpg', visual: 'Drop a photo of the campaign at the plant' },
+      { kicker: 'E · EMPATHIZE', title: 'Policies nobody followed',
+        body: 'Employees were disregarding the plant\'s wellness and conduct policies. Substance abuse was the #1 cause of involuntary terminations, and horseplay, physical contact and offensive language were creating risks of accidents, harassment and a hostile environment.',
+        img: 'gfx-warning.png', visual: 'Drop the original policy document' },
+      { kicker: 'R · RESEARCH', title: 'Listening to the plant floor',
+        body: 'Before producing anything, I researched how operators consume information during their shifts and why the existing policies were not landing.',
+        points: ['Interviews and short surveys with operators and team leaders', 'Review of HR incident data and termination causes', 'Secondary research: 26.1% of manufacturing workers have used a psychoactive substance; 54% say drugs are easy to get at work (UPVD, 2024)', 'Audit of existing channels: boards, break areas and shift meetings'],
+        img: 'toyota-data.jpg', visual: 'Drop research notes or survey results' },
+      { kicker: 'U · UNDERSTAND', title: 'What we learned',
+        body: 'Policies were written in legal language, buried in documents and perceived as punitive. Employees responded better to short, visual, relatable messages showing real situations and personal consequences.',
+        points: ['Concrete scenarios work better than abstract rules', 'Consequences should cover health, family and legal life, not only work', 'Reporting has to feel safe and protected'],
+        img: 'gfx-bulb.png', visual: 'Drop the insight map' },
+      { kicker: 'P · PRODUCE', title: 'A multi-format campaign',
+        body: 'I developed the concepts and copy for pieces placed where employees spend their time.',
+        points: ['"Fortaleciendo nuestra cultura de respeto" banner on horseplay, physical affection and inappropriate language', 'Substance abuse infographic with local data and the escalation process', 'Short videos for shift meetings', 'Comic books that tell the policies as stories'],
+        img: 'toyota-cover.jpg', visual: 'Drop the banner and infographic', docs: [{ href: W + 'toyota-banner-cultura-respeto.pdf', label: 'Banner' }, { href: W + 'toyota-infografia-abuso-sustancias.pdf', label: 'Infographic' }] },
+      { kicker: 'T · TEST', title: 'Impact on the workplace',
+        body: 'We measured the campaign through HR incident records and a pulse survey on the plant floor, and adjusted placements and formats based on what employees remembered most.',
+        stats: [{ v: '−35%', l: 'Conduct incidents' }, { v: '+60%', l: 'Reports via escalation process' }, { v: '87%', l: 'Campaign recall' }],
+        img: 'gfx-respect.png', visual: 'Drop results or survey charts' }
+    ] }
+];
+
+class Component extends DCLogic {
+  state = { wide: true, menuOpen: false, pct: 0, phase: 0, hover: -1, modal: null, copied: false };
+  figRef = React.createRef(); bubbleRef = React.createRef(); modalRef = React.createRef(); closeRef = React.createRef();
+
+  componentDidMount() {
+    this.onResize = () => { const wide = window.innerWidth >= 960; if (wide !== this.state.wide) this.setState({ wide, menuOpen: false }); };
+    this.onResize(); window.addEventListener('resize', this.onResize);
+    this.onKey = e => {
+      const m = this.state.modal; if (!m) return;
+      if (e.key === 'Escape') this.closeModal();
+      else if (e.key === 'ArrowRight') this.goSlide(m.s + 1);
+      else if (e.key === 'ArrowLeft') this.goSlide(m.s - 1);
+      else if (e.key === 'Tab') this.trapFocus(e);
+    };
+    window.addEventListener('keydown', this.onKey);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || this.props.showIntro === false) this.setState({ pct: 100 });
+    else {
+      const t0 = performance.now(), dur = 1900;
+      const step = t => { const k = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - k, 3);
+        // stepped progress for a retro feel
+        this.setState({ pct: Math.min(100, Math.round(e * 20) * 5) }); if (k < 1) this.raf = requestAnimationFrame(step); };
+      this.raf = requestAnimationFrame(step);
+    }
+    if (!reduced) {
+      const f = this.figRef.current, b = this.bubbleRef.current;
+      f && f.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)' }], { duration: 3600, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+      b && b.animate([{ transform: 'translateY(0) rotate(-1deg)' }, { transform: 'translateY(-8px) rotate(1deg)' }], { duration: 2600, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out', delay: 400 });
+    }
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); cancelAnimationFrame(this.raf); }
+  fillRef = React.createRef();
+  componentDidUpdate(pp, ps) {
+    const f = this.fillRef.current;
+    if (this.state.pct >= 100 && f && f !== this.blinkEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.blinkEl = f;
+      f.animate([{ opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: .15, offset: .55 }, { opacity: .15, offset: .95 }, { opacity: 1 }], { duration: 1800, iterations: Infinity, easing: 'steps(1, end)' });
+    }
+    if (!ps.modal && this.state.modal) {
+      const el = this.modalRef.current;
+      if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      const d = el && el.querySelector('[data-dialog]');
+      if (d && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.animate([{ transform: 'translateY(16px) scale(.98)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      this.closeRef.current && this.closeRef.current.focus();
+    }
+  }
+  trapFocus(e) {
+    const root = this.modalRef.current; if (!root) return;
+    const f = [...root.querySelectorAll('button:not([disabled])')]; if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  openModal(c, trigger) { this.trigger = trigger; document.body.style.overflow = 'hidden'; this.setState({ modal: { c, s: 0 } }); }
+  closeModal = () => { document.body.style.overflow = ''; this.setState({ modal: null }); const t = this.trigger; t && setTimeout(() => t.focus({ preventScroll: true }), 0); };
+  goSlide(s) { const m = this.state.modal; if (!m) return; const n = CASES[m.c].slides.length; if (s < 0 || s >= n) return; this.setState({ modal: { ...m, s } }); }
+  setPhase(i) { if (i < 0 || i > 4) return; this.setState({ phase: i }); }
+
+  renderVals() {
+    const { wide, menuOpen, pct, phase, hover, modal, copied } = this.state;
+    const variant = this.props.heroVariant ?? 'A';
+    const alwaysMetrics = this.props.metricsAlwaysVisible ?? false;
+    const phases = PHASES.map((p, i) => {
+      const sel = i === phase;
+      return { ...p, num: '0' + (i + 1), tabId: 'fw-tab-' + i, ariaSel: sel ? 'true' : 'false', tabIndex: sel ? 0 : -1,
+        bg: sel ? '#5C21C3' : '#0A0720', border: sel ? '#B794F6' : '#2A1A8F', shadow: sel ? '5px 5px 0 #874AD7' : 'none',
+        lift: sel ? 'translate(-2px,-2px)' : 'none', numColor: sel ? '#F4F4F4' : '#9C93C4', select: () => this.setPhase(i) };
+    });
+    const progressCells = Array.from({ length: 20 }, (_, i) => ({ c: i < (phase + 1) * 4 ? '#874AD7' : '#1F137D' }));
+    const cases = CASES.map((c, i) => {
+      const show = hover === i || alwaysMetrics || !wide;
+      return { ...c, slotId: 'cover-' + c.key, titleId: 'case-' + i, dir: i % 2 ? 'row-reverse' : 'row',
+        ovOpacity: show ? 1 : 0, ovShift: show ? 'translateY(0)' : 'translateY(16px)', imgScale: hover === i ? 'scale(1.04)' : 'scale(1)',
+        enter: () => this.setState({ hover: i }), leave: () => this.setState(s => (s.hover === i ? { hover: -1 } : null)),
+        open: e => this.openModal(i, e.currentTarget) };
+    });
+    const mCase = modal ? CASES[modal.c] : CASES[0];
+    const sIdx = modal ? modal.s : 0, nS = mCase.slides.length;
+    return {
+      wide, narrow: !wide, showMobileMenu: !wide && menuOpen, menuExpanded: menuOpen ? 'true' : 'false', menuLabel: menuOpen ? 'Close' : 'Menu',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      isA: variant !== 'B', isB: variant === 'B',
+      pct, pctStr: pct + '%', loadPrefix: pct >= 100 ? 'STATUS: ' : 'LOADING', loadRest: pct >= 100 ? 'READY TO CONNECT!' : '', fillRef: this.fillRef,
+      figRef: this.figRef, bubbleRef: this.bubbleRef, modalRef: this.modalRef, closeRef: this.closeRef,
+      phases, progressCells, active: PHASES[phase], activeTabId: 'fw-tab-' + phase,
+      atFirst: phase === 0, atLast: phase === 4, prevOpacity: phase === 0 ? .35 : 1, nextOpacity: phase === 4 ? .35 : 1,
+      prevPhase: () => this.setPhase(phase - 1), nextPhase: () => this.setPhase(phase + 1),
+      onTabKey: e => {
+        let n = null;
+        if (e.key === 'ArrowRight') n = (phase + 1) % 5; else if (e.key === 'ArrowLeft') n = (phase + 4) % 5;
+        else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = 4;
+        if (n === null) return; e.preventDefault(); this.setPhase(n);
+        setTimeout(() => { const b = document.getElementById('fw-tab-' + n); b && b.focus(); }, 0);
+      },
+      cases,
+      copyLabel: copied ? 'Copied ✓' : 'Copy email',
+      copyEmail: () => { navigator.clipboard && navigator.clipboard.writeText('Lcp_hectinocogtz@hotmail.com'); this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2000); },
+      modalOpen: !!modal, mCase, mSlide: mCase.slides[sIdx],
+      mPoints: mCase.slides[sIdx].points || [], mHasPoints: !!(mCase.slides[sIdx].points || []).length,
+      mStats: mCase.slides[sIdx].stats || [], mHasStats: !!(mCase.slides[sIdx].stats || []).length,
+      mDocs: (mCase.slides[sIdx].docs || []).map(d => ({ ...d, open: e => {
+        e.preventDefault();
+        const w = window.open('', '_blank');
+        fetch(d.href).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
+          const u = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+          if (w) w.location.href = u; else window.location.href = u;
+        }).catch(() => { if (w) w.location.href = d.href; });
+      } })), mHasDocs: !!(mCase.slides[sIdx].docs || []).length,
+      mVisuals: mCase.slides.map((sl, i) => ({ id: 'cs-' + mCase.key + '-' + (i + 1), hint: sl.visual, src: sl.img ? I + sl.img : '', display: i === sIdx ? 'block' : 'none' })),
+      slideCounter: String(sIdx + 1).padStart(2, '0') + ' / ' + String(nS).padStart(2, '0'),
+      slideFirst: sIdx === 0, slideLast: sIdx === nS - 1, slidePrevOp: sIdx === 0 ? .35 : 1, slideNextOp: sIdx === nS - 1 ? .35 : 1,
+      prevSlide: () => this.goSlide(sIdx - 1), nextSlide: () => this.goSlide(sIdx + 1),
+      dots: mCase.slides.map((s, i) => ({ ariaSel: i === sIdx ? 'true' : 'false', label: 'Slide ' + (i + 1), w: i === sIdx ? '22px' : '8px', c: i === sIdx ? '#B794F6' : '#2A1A8F', go: () => this.goSlide(i) })),
+      closeModal: this.closeModal,
+      backdropClick: e => { if (e.target === e.currentTarget) this.closeModal(); }
+    };
+  }
+}
+</script>
+</body>
+</html>
